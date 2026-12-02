@@ -1,0 +1,20 @@
+[project]
+name = "datapilot"
+version = "0.1.0"
+description = "Autonomous data analyst with Text-to-SQL and DPO alignment"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "sqlalchemy>=2.1.9",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend*", "agents*", "tools*", "rlhf*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

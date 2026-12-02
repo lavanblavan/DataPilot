@@ -1,0 +1,15 @@
+# DPO + LoRA (recommended for 2-week scope)
+base_model: Qwen/Qwen2.5-Coder-1.5B-Instruct
+method: dpo
+beta: 0.1
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+training:
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 5.0e-5
+  max_steps: 500
+dataset:
+  path: rlhf/dataset/preferences.jsonl

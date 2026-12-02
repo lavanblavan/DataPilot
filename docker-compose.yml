@@ -1,0 +1,42 @@
+services:
+  # Dynamic business database — Pagila loaded on first start
+  business_db:
+    image: postgres:16-alpine
+    container_name: datapilot_business
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: pagila
+    ports:
+      - "5432:5432"
+    volumes:
+      - business_pgdata:/var/lib/postgresql/data
+      - ./scripts/init/pagila:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pagila"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Agent metadata (sessions, query history, preferences)
+  metadata_db:
+    image: postgres:16-alpine
+    container_name: datapilot_metadata
+    environment:
+      POSTGRES_USER: datapilot
+      POSTGRES_PASSWORD: datapilot
+      POSTGRES_DB: datapilot_meta
+    ports:
+      - "5433:5432"
+    volumes:
+      - metadata_pgdata:/var/lib/postgresql/data
+      - ./scripts/init/metadata:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U datapilot -d datapilot_meta"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  business_pgdata:
+  metadata_pgdata:

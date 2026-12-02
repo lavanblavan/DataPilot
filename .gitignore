@@ -18,3 +18,4 @@ scripts/init/pagila/02*.sql
 scripts/init/pagila/03-readonly-role.sql
 *.log
 .DS_Store
+_github_push/
